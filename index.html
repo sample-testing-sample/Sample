@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Applications Are Open — Who Wants to Date Me?</title>
+    <meta name="description" content="Edition XXII: Official relationship application portal for a 22-year-old. Thoughtful answers, sharp humor, and genuine connection warmly reviewed.">
+    <meta name="theme-color" content="#FDF1EE">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Applications Are Open — Who Wants to Date Me?">
+    <meta property="og:description" content="Official relationship application portal (22M). Apply now while the current window is open.">
+
+    <!-- Inline SVG Seal Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23FDF1EE'/%3E%3Ccircle cx='32' cy='32' r='24' fill='none' stroke='%23B45364' stroke-width='1.5' stroke-dasharray='3 2'/%3E%3Cpath d='M32 45C32 45 18 35.6 18 25.5C18 21.3 21.3 18 25.5 18C28.2 18 30.6 19.4 32 21.6C33.4 19.4 35.8 18 38.5 18C42.7 18 46 21.3 46 25.5C46 35.6 32 45 32 45Z' fill='%23B45364'/%3E%3C/svg%3E">
+
+    <!-- Editorial Typography (Oranienbaum + Cormorant Garamond + Inter) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Inter:wght@300;400;500;600&family=Oranienbaum&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="is-preloading">
+    <!-- Top Scroll Progress Hairline -->
+    <div id="top-scroll-line" aria-hidden="true"></div>
+
+    <!-- Subtle Editorial Paper Grain Overlay -->
+    <div class="editorial-grain" aria-hidden="true"></div>
+
+    <!-- Editorial Preloader Curtain (Inspired by wedding.jongjeonglee.com) -->
+    <div id="editorial-preloader" role="dialog" aria-label="Opening romance dossier">
+        <div class="preloader-inner">
+            <svg id="preloader-svg" viewBox="0 0 200 200" aria-hidden="true">
+                <circle class="preloader-track" cx="100" cy="100" r="82" />
+                <circle class="preloader-ring" id="preloader-ring" cx="100" cy="100" r="82" />
+                <circle class="preloader-inner-ring" cx="100" cy="100" r="68" />
+                <!-- Laurel accent arcs -->
+                <path class="preloader-laurel" d="M46 112 C42 84, 58 54, 86 44" />
+                <path class="preloader-laurel" d="M154 112 C158 84, 142 54, 114 44" />
+                <path class="preloader-heart" d="M100 130C100 130 68 108.5 68 86.5C68 76.8 75.8 69 85.5 69C91.6 69 97 72.2 100 77.2C103 72.2 108.4 69 114.5 69C124.2 69 132 76.8 132 86.5C132 108.5 100 130 100 130Z" />
+            </svg>
+            <div class="preloader-percent" id="preloader-percent">0%</div>
+            <p class="preloader-caption">Private Romance Dossier &bull; Edition XXII</p>
+            <button type="button" class="preloader-skip" id="preloader-skip">Enter Portal</button>
+        </div>
+    </div>
+
+    <!-- Ambient Pastel Auras & Particle Canvases -->
+    <div class="bg-aura" aria-hidden="true">
+        <span class="aura-orb orb-1"></span>
+        <span class="aura-orb orb-2"></span>
+        <span class="aura-orb orb-3"></span>
+    </div>
+    <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+    <canvas id="celebration-canvas" aria-hidden="true"></canvas>
+
+    <!-- Persistent Floating Editorial Header -->
+    <header id="site-header">
+        <a href="#hero" class="header-brand" aria-label="Back to top">
+            <span class="brand-monogram" aria-hidden="true">
+                <span class="bm-top">A</span>
+                <span class="bm-amp">&amp;</span>
+                <span class="bm-num">22</span>
+            </span>
+            <span class="brand-divider" aria-hidden="true"></span>
+            <span class="brand-status">
+                <span class="live-dot" aria-hidden="true"></span>
+                <span>Applications Open</span>
+            </span>
+        </a>
+        <div class="header-actions">
+            <a href="#apply" class="header-apply-link">Apply</a>
+            <button type="button" class="vault-trigger-btn" id="open-vault-top" title="Owner Reviewer Vault" aria-label="Open Private Reviewer Vault">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <main id="portal-main">
+        <!-- SECTION 1: HERO -->
+        <section id="hero" class="section hero-section" data-section="hero">
+            <div class="container hero-container">
+                <a href="#activity" class="hero-eyebrow hero-stagger" style="--stagger: 1;">
+                    <span class="status-dot" aria-hidden="true"></span>
+                    <span>Accepting Applications &bull; <strong id="hero-live-count">1</strong>/50 Window Active</span>
+                </a>
+
+                <!-- Staggered Editorial Display Lockup -->
+                <h1 class="hero-title-lockup hero-stagger" style="--stagger: 2;" aria-label="Applications Are Open — Who Wants to Date Me?">
+                    <span class="hero-mask"><span class="hero-line line-1">Applications</span></span>
+                    <span class="hero-connector">are</span>
+                    <span class="hero-mask"><span class="hero-line line-2"><em>Officially Open</em></span></span>
+                </h1>
+
+                <p class="hero-kicker hero-stagger" style="--stagger: 3;">Who Wants to Date Me?</p>
+
+                <p class="hero-subtitle hero-stagger" style="--stagger: 4;">
+                    A thoughtfully over-engineered relationship portal for one 22-year-old man. Seeking someone with great taste in music, genuine warmth, mild chaos, and effortless conversational chemistry.
+                </p>
+
+                <div class="hero-specs hero-stagger" style="--stagger: 5;" aria-label="Candidate highlights">
+                    <div class="spec-pill spotlight-card">
+                        <span class="spec-label">Candidate</span>
+                        <span class="spec-value">22 y/o Man</span>
+                    </div>
+                    <div class="spec-pill spotlight-card">
+                        <span class="spec-label">Availability</span>
+                        <span class="spec-value">Single</span>
+                    </div>
+                    <div class="spec-pill spotlight-card">
+                        <span class="spec-label">Term</span>
+                        <span class="spec-value">Open-Ended</span>
+                    </div>
+                </div>
+
+                <div class="hero-cta-row hero-stagger" style="--stagger: 6;">
+                    <a href="#apply" class="btn btn-primary magnetic-btn" id="hero-apply-btn">
+                        <span>Apply Now</span>
+                        <svg class="btn-arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </a>
+                    <a href="#briefing" class="btn btn-outline">
+                        <span>Inspect the Candidate</span>
+                    </a>
+                </div>
+
+                <a href="#briefing" class="scroll-cue hero-stagger" style="--stagger: 7;" aria-label="Scroll down to candidate briefing">
+                    <span class="mouse-shell" aria-hidden="true"><span class="mouse-wheel"></span></span>
+                    <span class="scroll-label">Scroll to explore</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- Editorial Marquee Ribbon -->
+        <div class="editorial-marquee" aria-hidden="true">
+            <div class="marquee-track">
+                <span>Edition XXII</span><span class="m-star">&diams;</span>
+                <span>22 Years Old</span><span class="m-star">&diams;</span>
+                <span>Applications Open</span><span class="m-star">&diams;</span>
+                <span>Elite Banter Required</span><span class="m-star">&diams;</span>
+                <span>Curated Romance Dossier</span><span class="m-star">&diams;</span>
+                <span>Serious &amp; Playful Inquiries</span><span class="m-star">&diams;</span>
+                <span>Edition XXII</span><span class="m-star">&diams;</span>
+                <span>22 Years Old</span><span class="m-star">&diams;</span>
+                <span>Applications Open</span><span class="m-star">&diams;</span>
+                <span>Elite Banter Required</span><span class="m-star">&diams;</span>
+                <span>Curated Romance Dossier</span><span class="m-star">&diams;</span>
+                <span>Serious &amp; Playful Inquiries</span><span class="m-star">&diams;</span>
+            </div>
+        </div>
+
+        <!-- SECTION 2: CANDIDATE BRIEFING & INTERACTIVE FLAG JUDGE -->
+        <section id="briefing" class="section briefing-section" data-section="briefing">
+            <div class="container">
+                <div class="section-heading reveal-on-scroll">
+                    <p class="section-index">01 &mdash; The Briefing</p>
+                    <h2 class="section-title">Before You Submit Your File</h2>
+                    <p class="section-lead">Review the candidate specs, sample first-date tasting menu, interactive flag check, and binding fry-sharing clauses.</p>
+                </div>
+
+                <div class="glass-card spotlight-card briefing-card reveal-on-scroll">
+                    <div class="editorial-tabs" role="tablist" aria-label="Candidate information tabs">
+                        <button type="button" class="editorial-tab active" role="tab" aria-selected="true" aria-controls="tab-dossier" data-tab="dossier">Candidate Specs</button>
+                        <button type="button" class="editorial-tab" role="tab" aria-selected="false" aria-controls="tab-menu" data-tab="menu">First Date Menu</button>
+                        <button type="button" class="editorial-tab" role="tab" aria-selected="false" aria-controls="tab-flags" data-tab="flags">Flag Check</button>
+                        <button type="button" class="editorial-tab" role="tab" aria-selected="false" aria-controls="tab-faq" data-tab="faq">Terms &amp; FAQ</button>
+                    </div>
+
+                    <!-- Tab 1: Candidate Specs + Telemetry Bars -->
+                    <div class="tab-panel active" id="tab-dossier" role="tabpanel">
+                        <div class="dossier-grid">
+                            <article class="dossier-tile spotlight-card">
+                                <span class="tile-num">I.</span>
+                                <h3>22 &amp; Intentional</h3>
+                                <p>Old enough to communicate clearly and mean what I say; young enough to say yes to midnight food runs and spontaneous road trips.</p>
+                            </article>
+                            <article class="dossier-tile spotlight-card">
+                                <span class="tile-num">II.</span>
+                                <h3>Certified Green Flags</h3>
+                                <p>Remembers your coffee order after hearing it once, walks on the traffic side, hypes your goals, and shows up consistently on busy weeks.</p>
+                            </article>
+                            <article class="dossier-tile spotlight-card">
+                                <span class="tile-num">III.</span>
+                                <h3>Known Patch Notes</h3>
+                                <p>Takes 14 minutes to pick a movie, has overly strong opinions about playlists, and insists on splitting dessert even when you said you were full.</p>
+                            </article>
+                            <article class="dossier-tile spotlight-card">
+                                <span class="tile-num">IV.</span>
+                                <h3>What Matters Most</h3>
+                                <p>Unshakeable loyalty, gentle humor during stressful days, mutual curiosity, and building something that feels effortless and electric.</p>
+                            </article>
+                        </div>
+
+                        <div class="candidate-meters">
+                            <h4 class="meters-heading">Verified Candidate Telemetry</h4>
+                            <div class="meter-grid">
+                                <div class="meter-row">
+                                    <div class="meter-top"><span>Emotional Availability</span><strong>100%</strong></div>
+                                    <div class="meter-track"><span class="meter-fill" style="--w: 100%;"></span></div>
+                                </div>
+                                <div class="meter-row">
+                                    <div class="meter-top"><span>Aux Cord Curation</span><strong>97%</strong></div>
+                                    <div class="meter-track"><span class="meter-fill" style="--w: 97%;"></span></div>
+                                </div>
+                                <div class="meter-row">
+                                    <div class="meter-top"><span>Iced Coffee Dependency</span><strong>94%</strong></div>
+                                    <div class="meter-track"><span class="meter-fill" style="--w: 94%;"></span></div>
+                                </div>
+                                <div class="meter-row">
+                                    <div class="meter-top"><span>Hoodie Recovery Odds</span><strong>18%</strong></div>
+                                    <div class="meter-track"><span class="meter-fill" style="--w: 18%;"></span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tab 2: First Date Menu -->
+                    <div class="tab-panel" id="tab-menu" role="tabpanel" hidden>
+                        <div class="menu-editorial">
+                            <p class="menu-overline">Tasting Itinerary</p>
+                            <h3 class="menu-heading">A Proper First Date</h3>
+                            <div class="menu-course">
+                                <h4>Course I &mdash; Golden Hour Warmup</h4>
+                                <p>Specialty iced coffee or matcha walk in a lively neighborhood. Zero job-interview vibes, plenty of mutual roasting.</p>
+                                <button type="button" class="menu-pick-btn" data-date-idea="Golden hour iced coffee walk & people-watching">Use as my ideal date &rarr;</button>
+                            </div>
+                            <div class="menu-divider" aria-hidden="true">&diams;</div>
+                            <div class="menu-course">
+                                <h4>Course II &mdash; The Main Event</h4>
+                                <p>Handmade pasta, spicy street tacos, or an unnecessarily competitive round of pool/bowling with bragging rights on the line.</p>
+                                <button type="button" class="menu-pick-btn" data-date-idea="Handmade pasta & competitive round of pool">Use as my ideal date &rarr;</button>
+                            </div>
+                            <div class="menu-divider" aria-hidden="true">&diams;</div>
+                            <div class="menu-course">
+                                <h4>Course III &mdash; Late-Night Encore</h4>
+                                <p>Warm cookies or gelato, aux-cord diplomacy on the drive back, and pretending we aren&rsquo;t already planning date two.</p>
+                                <button type="button" class="menu-pick-btn" data-date-idea="Late-night gelato & drive with shared playlist">Use as my ideal date &rarr;</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tab 3: Interactive Green vs Red Flag Judge -->
+                    <div class="tab-panel" id="tab-flags" role="tabpanel" hidden>
+                        <div class="flag-judge-box" id="flag-judge-box">
+                            <p class="menu-overline">Interactive Mini-Game</p>
+                            <h3 class="flag-title">Quick Verdict: Green or Red Flag?</h3>
+                            <p class="flag-sub">Tap your verdict on 4 relationship habits to test our baseline chemistry.</p>
+
+                            <div class="flag-card" id="flag-card">
+                                <span class="flag-step-counter" id="flag-step-counter">Scenario 1 of 4</span>
+                                <p class="flag-scenario" id="flag-scenario">&ldquo;Says &lsquo;I&rsquo;m not hungry&rsquo; at dinner, then casually eats 40% of your fries.&rdquo;</p>
+                                <div class="flag-btn-row" id="flag-btn-row">
+                                    <button type="button" class="btn btn-outline btn-sm flag-vote-btn" data-vote="red">&#10005; Red Flag</button>
+                                    <button type="button" class="btn btn-primary btn-sm flag-vote-btn" data-vote="green">&#9829; Green Flag</button>
+                                </div>
+                                <div class="flag-verdict" id="flag-verdict" hidden>
+                                    <p id="flag-verdict-copy"></p>
+                                    <button type="button" class="btn btn-outline btn-sm" id="flag-next-btn">Next Scenario &rarr;</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tab 4: Terms & FAQ -->
+                    <div class="tab-panel" id="tab-faq" role="tabpanel" hidden>
+                        <div class="faq-list">
+                            <div class="faq-item">
+                                <button type="button" class="faq-trigger" aria-expanded="false">
+                                    <span>Is this a prank or can I actually shoot my shot?</span>
+                                    <span class="faq-plus" aria-hidden="true">+</span>
+                                </button>
+                                <div class="faq-body">
+                                    <p>Both. It looks like a dramatic prank link on purpose &mdash; yet every submitted form saves straight into my private inbox, and thoughtful (or hilarious) applications genuinely get a personal reply.</p>
+                                </div>
+                            </div>
+                            <div class="faq-item">
+                                <button type="button" class="faq-trigger" aria-expanded="false">
+                                    <span>What if I genuinely don&rsquo;t know your birthday?</span>
+                                    <span class="faq-plus" aria-hidden="true">+</span>
+                                </button>
+                                <div class="faq-body">
+                                    <p>Guess wildly. Creative guesses are appreciated, and eerily accurate intuition moves you straight toward the top of the shortlist.</p>
+                                </div>
+                            </div>
+                            <div class="faq-item">
+                                <button type="button" class="faq-trigger" aria-expanded="false">
+                                    <span>What is the official policy on sharing fries?</span>
+                                    <span class="faq-plus" aria-hidden="true">+</span>
+                                </button>
+                                <div class="faq-body">
+                                    <p>Even if you swear you aren&rsquo;t hungry, a silent 35% fry tax is always budgeted into my order. Honesty in Chapter IV simply speeds up reconciliation.</p>
+                                </div>
+                            </div>
+                            <div class="faq-item">
+                                <button type="button" class="faq-trigger" aria-expanded="false">
+                                    <span>Who gets to read what I write here?</span>
+                                    <span class="faq-plus" aria-hidden="true">+</span>
+                                </button>
+                                <div class="faq-body">
+                                    <p>Strictly me. Responses go straight to an access-controlled private database. Other visitors can never read your answers.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: THE RELATIONSHIP APPLICATION FORM -->
+        <section id="apply" class="section apply-section" data-section="apply">
+            <div class="container">
+                <div class="section-heading reveal-on-scroll">
+                    <p class="section-index">02 &mdash; The Application</p>
+                    <h2 class="section-title">File Your Relationship Dossier</h2>
+                    <p class="section-lead">Five smooth chapters. Answers auto-save locally on your device so refreshing never loses your progress.</p>
+                </div>
+
+                <div class="glass-card spotlight-card form-shell reveal-on-scroll" id="form-shell">
+                    <!-- Already Submitted Banner -->
+                    <div id="already-submitted-banner" class="already-banner" hidden>
+                        <div class="already-banner-inner">
+                            <span class="badge-pill">Application on File</span>
+                            <h3>Your Dossier Was Already Sealed</h3>
+                            <p id="already-banner-details">Your submission confirmation is saved so you cannot accidentally double-submit.</p>
+                            <div class="already-actions">
+                                <button type="button" class="btn btn-primary btn-sm" id="view-saved-receipt-btn">View Confirmation Card</button>
+                                <button type="button" class="btn btn-outline btn-sm" id="unlock-new-application-btn">Submit Another Entry</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Progress Header -->
+                    <div class="form-progress-header" id="form-progress-header">
+                        <div class="progress-meta-row">
+                            <span class="progress-step-label" id="progress-step-label">Chapter I of V &mdash; The Essentials</span>
+                            <div class="progress-right-meta">
+                                <span class="draft-indicator" id="draft-indicator" aria-live="polite">Draft ready</span>
+                                <span class="progress-percent" id="progress-percent">20%</span>
+                            </div>
+                        </div>
+                        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="20" id="form-progressbar">
+                            <div class="progress-fill" id="progress-fill" style="width: 20%;"></div>
+                        </div>
+                        <div class="chapter-pills" role="tablist" aria-label="Application chapters">
+                            <button type="button" class="chapter-pill active" data-step="0">I. Basics</button>
+                            <button type="button" class="chapter-pill" data-step="1">II. Vibe</button>
+                            <button type="button" class="chapter-pill" data-step="2">III. Heart</button>
+                            <button type="button" class="chapter-pill" data-step="3">IV. Care</button>
+                            <button type="button" class="chapter-pill" data-step="4">V. Pitch</button>
+                        </div>
+                    </div>
+
+                    <!-- Error Alert Box -->
+                    <div id="form-error-banner" class="form-alert form-alert-error" role="alert" hidden>
+                        <div class="form-alert-content">
+                            <strong id="form-error-title">Hold on a second</strong>
+                            <p id="form-error-message"></p>
+                        </div>
+                        <button type="button" class="alert-dismiss" id="dismiss-error-btn" aria-label="Dismiss error">&times;</button>
+                    </div>
+
+                    <!-- Main Multi-Chapter Form -->
+                    <form id="dating-application-form" novalidate>
+                        <!-- CHAPTER I: THE ESSENTIALS -->
+                        <fieldset class="form-step active" data-step="0">
+                            <legend class="step-legend">Chapter I &mdash; Let&rsquo;s Start With You</legend>
+
+                            <div class="field-grid-2">
+                                <div class="field-group">
+                                    <label for="full_name" class="field-label">Your Name <span class="req">*</span></label>
+                                    <input type="text" id="full_name" name="full_name" class="field-input" placeholder="First name (or bold alias)" maxlength="60" autocomplete="name" required>
+                                    <span class="field-error" id="err-full_name"></span>
+                                </div>
+
+                                <div class="field-group">
+                                    <label for="age" class="field-label">Your Age <span class="req">*</span></label>
+                                    <input type="number" id="age" name="age" class="field-input" placeholder="18+" min="18" max="99" inputmode="numeric" required>
+                                    <span class="field-error" id="err-age"></span>
+                                </div>
+                            </div>
+
+                            <div class="field-group">
+                                <span class="field-label">Gender <span class="req">*</span></span>
+                                <div class="choice-grid choice-grid-wrap" data-radio-group="gender">
+                                    <label class="choice-card"><input type="radio" name="gender" value="Woman" required><span>Woman</span></label>
+                                    <label class="choice-card"><input type="radio" name="gender" value="Man"><span>Man</span></label>
+                                    <label class="choice-card"><input type="radio" name="gender" value="Non-binary"><span>Non-binary</span></label>
+                                    <label class="choice-card"><input type="radio" name="gender" value="Prefer not to say"><span>Prefer not to say</span></label>
+                                    <label class="choice-card"><input type="radio" name="gender" value="Other"><span>Other</span></label>
+                                </div>
+                                <span class="field-error" id="err-gender"></span>
+                            </div>
+
+                            <div class="field-group">
+                                <label for="contact_info" class="field-label">
+                                    How Can I Reach You?
+                                    <span class="optional-tag">Optional</span>
+                                </label>
+                                <input type="text" id="contact_info" name="contact_info" class="field-input" placeholder="@instagram, phone number, or email (if you want a reply)" maxlength="120">
+                                <p class="field-hint">Optional &mdash; leave blank to stay mysterious, though telepathy takes longer.</p>
+                            </div>
+                        </fieldset>
+
+                        <!-- CHAPTER II: HOW & HOW WELL YOU KNOW ME -->
+                        <fieldset class="form-step" data-step="1" hidden>
+                            <legend class="step-legend">Chapter II &mdash; Story, Intuition &amp; Taste</legend>
+
+                            <div class="field-group">
+                                <span class="field-label">How Do We Know Each Other? <span class="req">*</span></span>
+                                <div class="choice-grid choice-grid-2" data-radio-group="how_we_met">
+                                    <label class="choice-card"><input type="radio" name="how_we_met" value="Friends / Mutual Circle" required><span>Friends / Mutuals</span></label>
+                                    <label class="choice-card"><input type="radio" name="how_we_met" value="University / Work"><span>University / Work</span></label>
+                                    <label class="choice-card"><input type="radio" name="how_we_met" value="Instagram / Socials"><span>Instagram / Socials</span></label>
+                                    <label class="choice-card"><input type="radio" name="how_we_met" value="Sent this link by someone"><span>Sent this link</span></label>
+                                    <label class="choice-card"><input type="radio" name="how_we_met" value="Stranger changing that today"><span>Stranger (changing that)</span></label>
+                                    <label class="choice-card"><input type="radio" name="how_we_met" value="Other"><span>Other plot twist</span></label>
+                                </div>
+                                <input type="text" id="how_we_met_detail" name="how_we_met_detail" class="field-input field-subinput" placeholder="Short hint (max 50 chars)" maxlength="50" hidden>
+                                <span class="field-error" id="err-how_we_met"></span>
+                            </div>
+
+                            <div class="field-group">
+                                <label for="what_attracted_you" class="field-label">What Attracted You to Me? <span class="req">*</span></label>
+                                <textarea id="what_attracted_you" name="what_attracted_you" class="field-textarea" rows="3" placeholder="Honesty encouraged. Flattery shamelessly rewarded." maxlength="600" required></textarea>
+                                <span class="field-error" id="err-what_attracted_you"></span>
+                            </div>
+
+                            <div class="field-grid-2">
+                                <div class="field-group">
+                                    <label for="guessed_birthday" class="field-label">My Birthday (Your Guess) <span class="req">*</span></label>
+                                    <input type="text" id="guessed_birthday" name="guessed_birthday" class="field-input" placeholder="e.g. Oct 14 (trust your gut)" maxlength="60" required>
+                                    <span class="field-error" id="err-guessed_birthday"></span>
+                                </div>
+
+                                <div class="field-group">
+                                    <label for="favorite_food" class="field-label">Your Favourite Food <span class="req">*</span></label>
+                                    <input type="text" id="favorite_food" name="favorite_food" class="field-input" placeholder="Comfort dish or 2 AM craving" maxlength="120" required>
+                                    <span class="field-error" id="err-favorite_food"></span>
+                                </div>
+                            </div>
+
+                            <div class="field-group">
+                                <label for="favorite_music" class="field-label">Favourite Music / Artist <span class="req">*</span></label>
+                                <input type="text" id="favorite_music" name="favorite_music" class="field-input" placeholder="Who owns your aux cord right now?" maxlength="120" required>
+                                <span class="field-error" id="err-favorite_music"></span>
+                            </div>
+
+                            <div class="field-group">
+                                <label for="hobbies" class="field-label">Your Hobbies <span class="req">*</span></label>
+                                <div class="quick-tags" id="hobby-quick-tags" aria-label="Quick-add hobby suggestions">
+                                    <button type="button" class="quick-tag" data-hobby="Photography">+ Photography</button>
+                                    <button type="button" class="quick-tag" data-hobby="Coffee Hunting">+ Coffee</button>
+                                    <button type="button" class="quick-tag" data-hobby="Gym & Running">+ Gym</button>
+                                    <button type="button" class="quick-tag" data-hobby="Cooking">+ Cooking</button>
+                                    <button type="button" class="quick-tag" data-hobby="Live Music">+ Concerts</button>
+                                    <button type="button" class="quick-tag" data-hobby="Reading">+ Reading</button>
+                                    <button type="button" class="quick-tag" data-hobby="Late-Night Drives">+ Late Drives</button>
+                                </div>
+                                <input type="text" id="hobbies" name="hobbies" class="field-input" placeholder="Tap tags above or type your weekend obsessions" maxlength="200" required>
+                                <span class="field-error" id="err-hobbies"></span>
+                            </div>
+                        </fieldset>
+
+                        <!-- CHAPTER III: AMBITION, LOVE & CONFLICT -->
+                        <fieldset class="form-step" data-step="2" hidden>
+                            <legend class="step-legend">Chapter III &mdash; Ambition, Love &amp; Conflict</legend>
+
+                            <div class="field-group">
+                                <label for="biggest_ambition" class="field-label">Your Biggest Ambition <span class="req">*</span></label>
+                                <textarea id="biggest_ambition" name="biggest_ambition" class="field-textarea" rows="3" placeholder="What dream or chapter of life are you quietly obsessed with building?" maxlength="200" required></textarea>
+                                <span class="field-error" id="err-biggest_ambition"></span>
+                            </div>
+
+                            <div class="field-group">
+                                <span class="field-label">Your Love Language <span class="req">*</span></span>
+                                <div class="choice-grid choice-grid-2" data-radio-group="love_language">
+                                    <label class="choice-card"><input type="radio" name="love_language" value="Words of Affirmation" required><span>Words of Affirmation</span></label>
+                                    <label class="choice-card"><input type="radio" name="love_language" value="Quality Time"><span>Quality Time</span></label>
+                                    <label class="choice-card"><input type="radio" name="love_language" value="Physical Touch"><span>Physical Touch</span></label>
+                                    <label class="choice-card"><input type="radio" name="love_language" value="Acts of Service"><span>Acts of Service</span></label>
+                                    <label class="choice-card"><input type="radio" name="love_language" value="Thoughtful Gifts"><span>Thoughtful Gifts</span></label>
+                                    <label class="choice-card"><input type="radio" name="love_language" value="All of the Above in Rotation"><span>All of the Above</span></label>
+                                </div>
+                                <span class="field-error" id="err-love_language"></span>
+                            </div>
+
+                            <div class="field-group">
+                                <label for="ideal_date" class="field-label">
+                                    Your Ideal Date
+                                    <span class="optional-tag">Optional &bull; Long Answer</span>
+                                </label>
+                                <textarea id="ideal_date" name="ideal_date" class="field-textarea" rows="3" placeholder="Paint the scene: setting, food, music, time of day..." maxlength="600"></textarea>
+                            </div>
+
+                            <div class="field-group">
+                                <span class="field-label">How You Handle Arguments <span class="req">*</span></span>
+                                <div class="choice-grid choice-grid-2" data-radio-group="argument_style">
+                                    <label class="choice-card"><input type="radio" name="argument_style" value="Cool off 10 mins, then talk calmly" required><span>Cool off 10m, then talk</span></label>
+                                    <label class="choice-card"><input type="radio" name="argument_style" value="Never go to sleep angry"><span>Fix it before bed</span></label>
+                                    <label class="choice-card"><input type="radio" name="argument_style" value="Feed me first, then communicate"><span>Snacks first, then talk</span></label>
+                                    <label class="choice-card"><input type="radio" name="argument_style" value="Gentle humor + honest reset"><span>Gentle humor + reset</span></label>
+                                    <label class="choice-card"><input type="radio" name="argument_style" value="Direct & calm in the moment"><span>Direct &amp; calm right away</span></label>
+                                    <label class="choice-card"><input type="radio" name="argument_style" value="Write thoughts down first"><span>Collect thoughts, then talk</span></label>
+                                </div>
+                                <span class="field-error" id="err-argument_style"></span>
+                            </div>
+
+                            <div class="field-group">
+                                <label for="loyalty_meaning" class="field-label">
+                                    What Loyalty Means to You
+                                    <span class="optional-tag">Optional &bull; Long Answer</span>
+                                </label>
+                                <textarea id="loyalty_meaning" name="loyalty_meaning" class="field-textarea" rows="3" placeholder="In small everyday moments, not just grand speeches..." maxlength="600"></textarea>
+                            </div>
+                        </fieldset>
+
+                        <!-- CHAPTER IV: STANDARDS, CARE & CHAOS COMPATIBILITY -->
+                        <fieldset class="form-step" data-step="3" hidden>
+                            <legend class="step-legend">Chapter IV &mdash; Standards, Care &amp; Chaos</legend>
+
+                            <div class="field-group">
+                                <label for="boundaries" class="field-label">
+                                    Your Boundaries
+                                    <span class="optional-tag">Optional &bull; Long Answer</span>
+                                </label>
+                                <textarea id="boundaries" name="boundaries" class="field-textarea" rows="2" placeholder="Important personal boundaries I should always respect" maxlength="600"></textarea>
+                            </div>
+
+                            <div class="field-group">
+                                <label for="dealbreakers" class="field-label">Your Dealbreakers <span class="req">*</span></label>
+                                <textarea id="dealbreakers" name="dealbreakers" class="field-textarea" rows="2" placeholder="Hard nos, instant icks, or non-negotiables" maxlength="600" required></textarea>
+                                <span class="field-error" id="err-dealbreakers"></span>
+                            </div>
+
+                            <div class="field-grid-2">
+                                <div class="field-group">
+                                    <label for="partner_expectations" class="field-label">
+                                        What You Expect From a Partner
+                                        <span class="optional-tag">Optional</span>
+                                    </label>
+                                    <textarea id="partner_expectations" name="partner_expectations" class="field-textarea" rows="3" placeholder="Consistency, humor, kindness, memes at 2 PM..." maxlength="600"></textarea>
+                                </div>
+
+                                <div class="field-group">
+                                    <label for="bad_day_support" class="field-label">
+                                        How You&rsquo;d Support Me on a Bad Day
+                                        <span class="optional-tag">Optional</span>
+                                    </label>
+                                    <textarea id="bad_day_support" name="bad_day_support" class="field-textarea" rows="3" placeholder="Terrible Tuesday, zero social battery. What&rsquo;s your move?" maxlength="600"></textarea>
+                                </div>
+                            </div>
+
+                            <div class="compatibility-box">
+                                <div class="compatibility-header">
+                                    <span class="badge-pill">Rapid-Fire Compatibility</span>
+                                    <p>Four scientifically essential relationship stress-tests <span class="req">*</span></p>
+                                </div>
+
+                                <div class="compat-question">
+                                    <span class="compat-prompt">1. Pineapple on pizza &mdash; your diplomatic stance?</span>
+                                    <div class="choice-grid choice-grid-2" data-radio-group="compat_pizza">
+                                        <label class="choice-card"><input type="radio" name="compat_pizza" value="Sweet & savory masterpiece" required><span>Masterpiece</span></label>
+                                        <label class="choice-card"><input type="radio" name="compat_pizza" value="Strictly illegal"><span>Strictly illegal</span></label>
+                                        <label class="choice-card"><input type="radio" name="compat_pizza" value="Only if you are paying"><span>Only if you&rsquo;re paying</span></label>
+                                        <label class="choice-card"><input type="radio" name="compat_pizza" value="Half-and-half peace treaty"><span>Half-and-half treaty</span></label>
+                                    </div>
+                                    <span class="field-error" id="err-compat_pizza"></span>
+                                </div>
+
+                                <div class="compat-question">
+                                    <span class="compat-prompt">2. Texting &amp; reply style?</span>
+                                    <div class="choice-grid choice-grid-2" data-radio-group="compat_reply">
+                                        <label class="choice-card"><input type="radio" name="compat_reply" value="Fast replies & double-text memes" required><span>Fast replies &amp; memes</span></label>
+                                        <label class="choice-card"><input type="radio" name="compat_reply" value="3-minute podcast voice notes"><span>Podcast voice notes</span></label>
+                                        <label class="choice-card"><input type="radio" name="compat_reply" value="0.4 seconds or 4 business days"><span>0.4s or 4 business days</span></label>
+                                        <label class="choice-card"><input type="radio" name="compat_reply" value="Better in person / FaceTime"><span>Better in person</span></label>
+                                    </div>
+                                    <span class="field-error" id="err-compat_reply"></span>
+                                </div>
+
+                                <div class="compat-question">
+                                    <span class="compat-prompt">3. Road-trip navigation &amp; Google Maps role?</span>
+                                    <div class="choice-grid choice-grid-2" data-radio-group="compat_nav">
+                                        <label class="choice-card"><input type="radio" name="compat_nav" value="Elite co-pilot, zero missed exits" required><span>Elite co-pilot</span></label>
+                                        <label class="choice-card"><input type="radio" name="compat_nav" value="Passenger DJ, pure vibes only"><span>Passenger DJ, vibes only</span></label>
+                                        <label class="choice-card"><input type="radio" name="compat_nav" value="Turn left AFTER we pass the street"><span>Late turn-left warnings</span></label>
+                                        <label class="choice-card"><input type="radio" name="compat_nav" value="Scenic route enthusiast (lost)"><span>Scenic route (lost)</span></label>
+                                    </div>
+                                    <span class="field-error" id="err-compat_nav"></span>
+                                </div>
+
+                                <div class="compat-question">
+                                    <span class="compat-prompt">4. Zombie apocalypse &mdash; our survival strategy?</span>
+                                    <div class="choice-grid choice-grid-2" data-radio-group="compat_zombie">
+                                        <label class="choice-card"><input type="radio" name="compat_zombie" value="Tactical duo, snacks secured" required><span>Tactical duo + snacks</span></label>
+                                        <label class="choice-card"><input type="radio" name="compat_zombie" value="Cardio only, never stop running"><span>Pure cardio strategy</span></label>
+                                        <label class="choice-card"><input type="radio" name="compat_zombie" value="Try to befriend the zombies"><span>Befriend the zombies</span></label>
+                                        <label class="choice-card"><input type="radio" name="compat_zombie" value="Holding hands dramatically"><span>Dramatic hand-holding</span></label>
+                                    </div>
+                                    <span class="field-error" id="err-compat_zombie"></span>
+                                </div>
+                            </div>
+                        </fieldset>
+
+                        <!-- CHAPTER V: CLOSING PITCH & PRIVACY -->
+                        <fieldset class="form-step" data-step="4" hidden>
+                            <legend class="step-legend">Chapter V &mdash; Your Closing Argument</legend>
+
+                            <div class="field-group">
+                                <div class="label-with-counter">
+                                    <label for="why_choose_you" class="field-label">Why Should I Choose You? <span class="req">*</span></label>
+                                    <span class="char-counter" id="why-char-counter">0 / 600</span>
+                                </div>
+                                <textarea id="why_choose_you" name="why_choose_you" class="field-textarea field-textarea-hero" rows="5" placeholder="Make your final pitch. Sharp humor, genuine sweetness, bold confidence, or mild bribery all welcome." maxlength="600" required></textarea>
+                                <span class="field-error" id="err-why_choose_you"></span>
+                            </div>
+
+                            <!-- Clear Privacy & Access Notice -->
+                            <div class="privacy-notice-card" role="region" aria-label="Privacy and data storage notice">
+                                <div class="privacy-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                    </svg>
+                                </div>
+                                <div class="privacy-copy">
+                                    <h4>Privacy &amp; Storage Notice</h4>
+                                    <p>
+                                        Your answers and submission timestamp are stored permanently in a private, access-controlled database.
+                                        <strong>Only the 22-year-old site owner</strong> has authenticated access to read submitted applications. Responses are never shown publicly or shared with other applicants.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <label class="consent-row" for="privacy_acknowledged">
+                                <input type="checkbox" id="privacy_acknowledged" name="privacy_acknowledged" required>
+                                <span class="consent-box" aria-hidden="true"></span>
+                                <span class="consent-text">I understand my answers and timestamp will be stored privately for the site owner to read, and I consent to submit. <span class="req">*</span></span>
+                            </label>
+                            <span class="field-error" id="err-privacy_acknowledged"></span>
+                        </fieldset>
+
+                        <!-- Navigation / Submit Bar -->
+                        <div class="form-nav-bar" id="form-nav-bar">
+                            <button type="button" class="btn btn-outline" id="prev-step-btn" hidden>
+                                <span>&larr; Back</span>
+                            </button>
+                            <button type="button" class="btn btn-primary" id="next-step-btn">
+                                <span>Continue</span>
+                                <svg class="btn-arrow" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                    <polyline points="12 5 19 12 12 19"></polyline>
+                                </svg>
+                            </button>
+                            <button type="submit" class="btn btn-primary btn-submit" id="submit-app-btn" hidden>
+                                <span class="submit-btn-label">Seal &amp; Submit Application</span>
+                                <span class="btn-spinner" aria-hidden="true"></span>
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Celebratory Success Card -->
+                    <div id="submission-success" class="success-panel" hidden aria-live="polite">
+                        <div class="success-wax-seal" aria-hidden="true">
+                            <svg viewBox="0 0 80 80" width="76" height="76">
+                                <circle cx="40" cy="40" r="35" fill="#FBEAE7" stroke="#B45364" stroke-width="1.5" stroke-dasharray="4 3"/>
+                                <path d="M40 54C40 54 24 43.2 24 31.8C24 27 27.9 23 32.8 23C36 23 38.7 24.6 40 27.2C41.3 24.6 44 23 47.2 23C52.1 23 56 27 56 31.8C56 43.2 40 54 40 54Z" fill="#B45364"/>
+                            </svg>
+                        </div>
+                        <p class="success-eyebrow">Application Sealed &amp; Stored</p>
+                        <h3 class="success-title">Officially Under Consideration</h3>
+                        <p class="success-message" id="success-message">
+                            Thank you! Your dossier has been timestamped and tucked safely into the private inbox.
+                        </p>
+
+                        <!-- Personalized Compatibility Scorecard -->
+                        <div class="compat-scorecard">
+                            <div class="score-pill">
+                                <span>Chemistry Index</span>
+                                <strong id="score-chemistry">96%</strong>
+                            </div>
+                            <div class="score-pill">
+                                <span>Snack Diplomacy</span>
+                                <strong id="score-snacks">92%</strong>
+                            </div>
+                            <div class="score-pill">
+                                <span>Effort Score</span>
+                                <strong id="score-effort">99%</strong>
+                            </div>
+                        </div>
+
+                        <div class="receipt-card" id="receipt-card">
+                            <div class="receipt-row">
+                                <span>Applicant</span>
+                                <strong id="receipt-name">&mdash;</strong>
+                            </div>
+                            <div class="receipt-row">
+                                <span>Compatibility Archetype</span>
+                                <strong id="receipt-archetype">&mdash;</strong>
+                            </div>
+                            <div class="receipt-row">
+                                <span>Dossier Reference</span>
+                                <strong id="receipt-ref">&mdash;</strong>
+                            </div>
+                            <div class="receipt-row">
+                                <span>Timestamp</span>
+                                <strong id="receipt-time">&mdash;</strong>
+                            </div>
+                        </div>
+
+                        <div class="success-actions">
+                            <button type="button" class="btn btn-primary" id="download-keepsake-btn">Save Keepsake Card (PNG)</button>
+                            <button type="button" class="btn btn-outline" id="copy-receipt-btn">Copy Summary</button>
+                        </div>
+                        <button type="button" class="text-action-link" id="submit-another-btn">Submit another application</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: LIVE APPLICATION ACTIVITY (MONOTONIC 24H WINDOW) -->
+        <section id="activity" class="section activity-section" data-section="activity">
+            <div class="container">
+                <div class="section-heading reveal-on-scroll">
+                    <p class="section-index">03 &mdash; Live Activity</p>
+                    <h2 class="section-title">Live Application Activity</h2>
+                    <p class="section-lead">
+                        Real-time window progress across the current 24-hour intake cycle &mdash; steadily climbing toward 50 dossiers.
+                    </p>
+                </div>
+
+                <div class="glass-card spotlight-card activity-card reveal-on-scroll">
+                    <div class="activity-grid">
+                        <div class="activity-ring-col">
+                            <div class="radial-gauge" aria-label="24-hour intake activity counter">
+                                <svg viewBox="0 0 160 160" class="gauge-svg">
+                                    <circle class="gauge-bg" cx="80" cy="80" r="66"></circle>
+                                    <circle class="gauge-fill" id="activity-gauge-fill" cx="80" cy="80" r="66"></circle>
+                                </svg>
+                                <div class="gauge-center">
+                                    <span class="gauge-number" id="activity-counter-value">1</span>
+                                    <span class="gauge-cap">of 50 dossiers</span>
+                                </div>
+                            </div>
+                            <div class="activity-cycle-meta">
+                                <span>24h Intake Momentum</span>
+                                <strong id="activity-cycle-percent">2%</strong>
+                            </div>
+                        </div>
+
+                        <div class="activity-feed-col">
+                            <div class="feed-header">
+                                <div>
+                                    <h3>Recent Portal Activity</h3>
+                                    <p class="feed-sub">Organic updates across the active 24-hour window</p>
+                                </div>
+                                <button type="button" class="btn-chip" id="toggle-activity-toasts" aria-pressed="false">
+                                    Mute Alerts
+                                </button>
+                            </div>
+
+                            <!-- 24h Organic Velocity Sparkline -->
+                            <div class="velocity-card" aria-hidden="true">
+                                <svg viewBox="0 0 300 62" class="velocity-svg">
+                                    <defs>
+                                        <linearGradient id="sparkGrad" x1="0" y1="0" x2="0" y2="1">
+                                            <stop offset="0%" stop-color="#b45364" stop-opacity="0.28" />
+                                            <stop offset="100%" stop-color="#b45364" stop-opacity="0" />
+                                        </linearGradient>
+                                    </defs>
+                                    <path id="velocity-area" fill="url(#sparkGrad)" d=""></path>
+                                    <path id="velocity-line" fill="none" stroke="#b45364" stroke-width="2" stroke-linecap="round" d=""></path>
+                                    <circle id="velocity-dot" cx="10" cy="54" r="4" fill="#8d3848"></circle>
+                                </svg>
+                            </div>
+
+                            <ul class="activity-feed-list" id="activity-feed-list" aria-live="polite">
+                                <!-- Populated dynamically -->
+                            </ul>
+                        </div>
+                    </div>
+
+                    <p class="activity-footnote">
+                        24-hour window meter advances monotonically toward 50 and never decreases; private applicant entries are stored separately for owner review only.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Minimalist Editorial Footer -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p class="footer-note">Applications Are Open &bull; Edition XXII &bull; Crafted with equal parts romance &amp; audacity</p>
+            <button type="button" class="footer-vault-link" id="open-vault-footer">
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+                <span>Owner Reviewer Vault (#admin)</span>
+            </button>
+        </div>
+    </footer>
+
+    <!-- Floating Editorial Bottom Navigation Rail -->
+    <nav id="bottom-rail" aria-label="Section navigation">
+        <div class="rail-labels">
+            <a href="#hero" class="rail-item active" data-target="hero">Invite</a>
+            <a href="#briefing" class="rail-item" data-target="briefing">Briefing</a>
+            <a href="#apply" class="rail-item" data-target="apply">Apply</a>
+            <a href="#activity" class="rail-item" data-target="activity">Activity</a>
+        </div>
+        <div class="rail-track" aria-hidden="true">
+            <div class="rail-fill" id="rail-fill"></div>
+            <span class="rail-dot active" data-dot="0" style="left: 12.5%;"></span>
+            <span class="rail-dot" data-dot="1" style="left: 37.5%;"></span>
+            <span class="rail-dot" data-dot="2" style="left: 62.5%;"></span>
+            <span class="rail-dot" data-dot="3" style="left: 87.5%;"></span>
+        </div>
+    </nav>
+
+    <!-- Subtle Activity Toast Region -->
+    <div id="activity-toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- PRIVATE ADMIN REVIEWER VAULT MODAL (#admin) -->
+    <div id="admin-modal" class="vault-modal" role="dialog" aria-modal="true" aria-labelledby="vault-title" hidden>
+        <div class="vault-backdrop" id="vault-backdrop"></div>
+        <div class="vault-panel">
+            <div class="vault-header">
+                <div>
+                    <span class="badge-pill">Private Supabase Auth</span>
+                    <h2 id="vault-title">Owner Reviewer Vault</h2>
+                </div>
+                <div class="vault-header-actions">
+                    <button type="button" class="btn btn-outline btn-sm" id="vault-signout-btn" hidden>Sign Out</button>
+                    <button type="button" class="vault-close-btn" id="vault-close-btn" aria-label="Close vault">&times;</button>
+                </div>
+            </div>
+
+            <!-- Login View -->
+            <div id="vault-auth-view" class="vault-auth-view">
+                <p class="vault-intro">
+                    Sign in with your Supabase Admin Email &amp; Password to inspect real stored applications. Zero database secrets are embedded in frontend code &mdash; PostgreSQL Row-Level Security verifies your session.
+                </p>
+                <div class="vault-conn-pill" id="vault-conn-pill">Checking Supabase config...</div>
+                <form id="vault-login-form" class="vault-login-form">
+                    <div class="field-group">
+                        <label for="admin-email" class="field-label">Admin Email</label>
+                        <input type="email" id="admin-email" class="field-input" placeholder="you@example.com" required autocomplete="email">
+                    </div>
+                    <div class="field-group">
+                        <label for="admin-password" class="field-label">Password</label>
+                        <input type="password" id="admin-password" class="field-input" placeholder="Your Supabase user password" required autocomplete="current-password">
+                    </div>
+                    <div id="vault-auth-error" class="form-alert form-alert-error" hidden>
+                        <p id="vault-auth-error-msg"></p>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full" id="vault-login-submit">
+                        <span>Unlock Real Applications</span>
+                    </button>
+                </form>
+                <p class="vault-tip">
+                    Prefer browsing directly? You can also open <strong>Supabase Dashboard &rarr; Table Editor &rarr; applications</strong> at any time.
+                </p>
+            </div>
+
+            <!-- Inbox View (Authenticated Only) -->
+            <div id="vault-inbox-view" class="vault-inbox-view" hidden>
+                <div class="vault-stats-bar">
+                    <div class="vstat">
+                        <span class="vstat-label">Real Submissions</span>
+                        <strong class="vstat-value" id="vstat-total">0</strong>
+                    </div>
+                    <div class="vstat">
+                        <span class="vstat-label">With Contact</span>
+                        <strong class="vstat-value" id="vstat-contacts">0</strong>
+                    </div>
+                    <div class="vstat">
+                        <span class="vstat-label">Avg Age</span>
+                        <strong class="vstat-value" id="vstat-avgage">&mdash;</strong>
+                    </div>
+                </div>
+
+                <div class="vault-toolbar">
+                    <input type="search" id="vault-search" class="field-input vault-search-input" placeholder="Search name, food, music, ambition...">
+                    <div class="vault-filter-row">
+                        <button type="button" class="btn btn-outline btn-sm" id="vault-refresh-btn">Refresh</button>
+                        <button type="button" class="btn btn-outline btn-sm" id="vault-export-csv">CSV</button>
+                        <button type="button" class="btn btn-outline btn-sm" id="vault-export-json">JSON</button>
+                    </div>
+                </div>
+
+                <div id="vault-list-status" class="vault-list-status"></div>
+                <div id="vault-applications-list" class="vault-applications-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
